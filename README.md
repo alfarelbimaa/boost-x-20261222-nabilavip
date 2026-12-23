@@ -31,7 +31,7 @@ grader reads live in `POSTS.json`.
 ## Running it
 
 `main.ts` needs only Node 22 and its standard library. It validates
-that `POSTS.json` names one to four distinct @nabilavip status URLs
+that `POSTS.json` names exactly four distinct @nabilavip status URLs
 in posting order, then copies the file byte for byte into the output
 directory:
 
