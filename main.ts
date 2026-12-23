@@ -16,7 +16,11 @@ import { join } from "node:path";
 
 const ACCOUNT = "nabilavip";
 const EDITION = "20261222";
-const MIN_POSTS = 1;
+// Final hand-in: all four posts are live, so the envelope now requires
+// exactly four addresses. The interim one-post list that seeded the
+// repository would fail here, which is the point — a partial POSTS.json
+// must never reach the grader by accident.
+const MIN_POSTS = 4;
 const MAX_POSTS = 4;
 
 // https, x.com, handle, "status", digits — nothing else. A query
@@ -50,11 +54,16 @@ function parsePosts(raw: string): CheckedPost[] {
   }
 
   const seen = new Set<string>();
+  const seenUrls = new Set<string>();
   const checked: CheckedPost[] = [];
   for (const entry of list) {
     if (typeof entry !== "string") {
       fail("every post entry must be a string URL");
     }
+    if (seenUrls.has(entry)) {
+      fail(`post URL appears twice: ${entry}`);
+    }
+    seenUrls.add(entry);
     const match = STATUS_URL.exec(entry);
     if (match === null) {
       fail(`not a plain X status URL: ${entry}`);
